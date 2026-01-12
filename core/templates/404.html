@@ -1,0 +1,27 @@
+{% extends 'core/base.html' %}
+
+{% block contenido %}
+<div class="row justify-content-center align-items-center" style="min-height: 60vh;">
+    <div class="col-md-8 text-center">
+        
+        <div class="mb-4">
+            <span class="fa-stack fa-4x opacity-75">
+                <i class="fa-solid fa-film fa-stack-2x text-muted"></i>
+                <i class="fa-solid fa-ban fa-stack-1x text-danger" style="opacity: 0.8;"></i>
+            </span>
+        </div>
+
+        <h1 class="display-4 fw-bold text-dark mb-3">¡Corte! 🎬</h1>
+        <h3 class="h5 text-muted mb-4">Parece que la escena que buscas fue eliminada en la edición final.</h3>
+        
+        <p class="mb-5 text-secondary">
+            La página que intentas ver no existe (Error 404).<br>
+            Puede que hayas escrito mal la dirección o que la película haya sido retirada.
+        </p>
+
+        <a href="{% url 'home' %}" class="btn btn-primary btn-lg px-5 shadow-sm rounded-pill">
+            <i class="fa-solid fa-house me-2"></i>Volver al Inicio
+        </a>
+    </div>
+</div>
+{% endblock %}

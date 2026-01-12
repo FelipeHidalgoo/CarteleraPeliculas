@@ -1,0 +1,10 @@
+# Python y Django basura
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+db.sqlite3-journal
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db

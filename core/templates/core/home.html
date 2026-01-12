@@ -1,0 +1,244 @@
+{% extends 'core/base.html' %}
+
+{% block contenido %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold mb-0">Catálogo de Películas</h2> <p class="text-muted">Gestiona tu colección</p>
+    </div>
+    <a href="{% url 'crear_pelicula' %}" class="btn btn-primary px-4 shadow-sm">
+        <i class="fa-solid fa-plus me-2"></i>Nueva Película
+    </a>
+</div>
+
+<div class="card card-custom p-3 mb-4"> 
+    <form method="GET" class="row g-3 align-items-center">
+        
+        <div class="col-md-2 col-6">
+            <label class="form-label small text-muted fw-bold">Mostrar</label>
+            <select name="items_per_page" class="form-select form-select-sm border-0" onchange="this.form.submit()">
+                <option value="5" {% if items_per_page == 5 %}selected{% endif %}>5 filas</option>
+                <option value="10" {% if items_per_page == 10 %}selected{% endif %}>10 filas</option>
+                <option value="20" {% if items_per_page == 20 %}selected{% endif %}>20 filas</option>
+            </select>
+        </div>
+
+        <div class="col-md-3 col-6">
+            <label class="form-label small text-muted fw-bold">Género</label>
+            <select name="genero" class="form-select form-select-sm border-0" onchange="this.form.submit()">
+                <option value="">Todos</option>
+                {% for g in generos %}
+                    <option value="{{ g.id }}" {% if filtro_genero|stringformat:"s" == g.id|stringformat:"s" %}selected{% endif %}>
+                        {{ g.nombre }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="col-md-5">
+            <label class="form-label small text-muted fw-bold">Búsqueda</label>
+            <div class="input-group">
+                <span class="input-group-text border-0"><i class="fa-solid fa-magnifying-glass text-muted"></i></span>
+                <input type="text" name="q" class="form-control form-control-sm border-0" placeholder="Buscar título..." value="{{ busqueda|default:'' }}">
+            </div>
+        </div>
+
+        <div class="col-md-2 text-end mt-4">
+           <button type="submit" class="btn btn-sm btn-dark w-100 mb-1">Buscar</button>
+            
+            <a href="?items_per_page={{ items_per_page }}" class="btn btn-sm btn-outline-secondary w-100 border-0">
+                Limpiar
+            </a>
+        </div>
+    </form>
+</div>
+
+<div class="card card-custom">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="text-secondary border-bottom">
+                    <tr class="align-middle">
+                        <th class="ps-4 py-3" style="width: 10%;">Póster</th>
+                        
+                        <th class="py-3" style="width: 40%;">
+                            <div class="d-flex align-items-center gap-2">
+                                <span>Título</span>
+                                {% if orden == 'titulo' %}
+                                    <a href="?orden=-titulo&page=1&items_per_page={{ items_per_page }}{% if busqueda %}&q={{ busqueda }}{% endif %}{% if filtro_genero %}&genero={{ filtro_genero }}{% endif %}" 
+                                       class="text-decoration-none text-primary" title="Invertir orden (Z-A)">
+                                        <i class="fa-solid fa-arrow-down-a-z"></i>
+                                    </a>
+                                {% elif orden == '-titulo' %}
+                                    <a href="?orden=&page=1&items_per_page={{ items_per_page }}{% if busqueda %}&q={{ busqueda }}{% endif %}{% if filtro_genero %}&genero={{ filtro_genero }}{% endif %}" 
+                                       class="text-decoration-none text-primary" title="Quitar orden">
+                                        <i class="fa-solid fa-arrow-down-z-a"></i>
+                                    </a>
+                                {% else %}
+                                    <a href="?orden=titulo&page=1&items_per_page={{ items_per_page }}{% if busqueda %}&q={{ busqueda }}{% endif %}{% if filtro_genero %}&genero={{ filtro_genero }}{% endif %}" 
+                                       class="text-decoration-none text-muted opacity-25" title="Ordenar A-Z">
+                                        <i class="fa-solid fa-arrow-down-a-z"></i>
+                                    </a>
+                                {% endif %}
+                            </div>
+                        </th>
+
+                        <th class="py-3" style="width: 15%;">
+                            <div class="d-flex align-items-center gap-2">
+                                <span>Duración</span>
+                                {% if orden == 'duracion' %}
+                                    <a href="?orden=-duracion&page=1&items_per_page={{ items_per_page }}{% if busqueda %}&q={{ busqueda }}{% endif %}{% if filtro_genero %}&genero={{ filtro_genero }}{% endif %}" 
+                                       class="text-decoration-none text-primary" title="Invertir orden (Mayor a menor)">
+                                        <i class="fa-solid fa-arrow-down-1-9"></i>
+                                    </a>
+                                {% elif orden == '-duracion' %}
+                                    <a href="?orden=&page=1&items_per_page={{ items_per_page }}{% if busqueda %}&q={{ busqueda }}{% endif %}{% if filtro_genero %}&genero={{ filtro_genero }}{% endif %}" 
+                                       class="text-decoration-none text-primary" title="Quitar orden">
+                                        <i class="fa-solid fa-arrow-down-9-1"></i>
+                                    </a>
+                                {% else %}
+                                    <a href="?orden=duracion&page=1&items_per_page={{ items_per_page }}{% if busqueda %}&q={{ busqueda }}{% endif %}{% if filtro_genero %}&genero={{ filtro_genero }}{% endif %}" 
+                                       class="text-decoration-none text-muted opacity-25" title="Ordenar por duración">
+                                        <i class="fa-solid fa-arrow-down-1-9"></i>
+                                    </a>
+                                {% endif %}
+                            </div>
+                        </th>
+
+                        <th class="py-3" style="width: 15%;">Género</th>
+                        
+                        <th class="text-center py-3" style="width: 20%;">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for p in page_obj %}
+                    <tr class="fila-pelicula"> 
+                        <td class="ps-4">
+                            {% if p.imagen %}
+                                <img src="{{ p.imagen.url }}" 
+                                     onclick="verImagen('{{ p.imagen.url }}', '{{ p.titulo|escapejs }}')"
+                                     class="rounded-3 shadow-sm img-hover" 
+                                     style="width: 50px; height: 75px; object-fit: cover; cursor: zoom-in;"
+                                     title="Clic para ampliar">
+                            {% else %}
+                                <div class="rounded-3 bg-secondary bg-opacity-10 d-flex align-items-center justify-content-center text-muted" style="width: 50px; height: 75px;">
+                                    <i class="fa-solid fa-image"></i>
+                                </div>
+                            {% endif %}
+                        </td>
+                        <td class="fw-bold">{{ p.titulo }}</td>
+                        <td>
+                            <span class="badge bg-secondary bg-opacity-10 text-secondary border">
+                                <i class="fa-regular fa-clock me-1"></i>{{ p.duracion }} min
+                            </span>
+                        </td>
+                        <td>
+                            <span class="badge rounded-pill bg-info text-dark bg-opacity-10 text-info border border-info">
+                                {{ p.genero }}
+                            </span>
+                        </td>
+                        <td class="text-center">
+                            <a href="{% url 'modificar_pelicula' p.id %}?next={{ request.get_full_path|urlencode }}" class="btn btn-sm btn-outline-primary border-0" title="Editar">
+                                <i class="fa-solid fa-pen"></i>
+                            </a>
+                            <button onclick="confirmarEliminacion({{ p.id }})" class="btn btn-sm btn-outline-danger border-0" title="Eliminar">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="text-center py-5">
+                            <div class="text-muted opacity-50">
+                                <i class="fa-solid fa-film fa-4x mb-3"></i>
+                                <h5 class="fw-bold">No se encontraron resultados</h5>
+                                <p class="small">Intenta ajustar los filtros o agrega una nueva película.</p>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{% if page_obj.has_other_pages %}
+<div class="d-flex justify-content-center mt-4">
+    <nav>
+        <ul class="pagination shadow-sm">
+            
+            {% if page_obj.has_previous %}
+            <li class="page-item">
+                <a class="page-link border-0" href="?page={{ page_obj.previous_page_number }}&orden={{ orden }}&items_per_page={{ items_per_page }}{% if busqueda %}&q={{ busqueda }}{% endif %}{% if filtro_genero %}&genero={{ filtro_genero }}{% endif %}">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </a>
+            </li>
+            {% endif %}
+
+            <li class="page-item disabled">
+                <span class="page-link border-0 fw-bold">
+                    Página {{ page_obj.number }}
+                </span>
+            </li>
+
+            {% if page_obj.has_next %}
+            <li class="page-item">
+                <a class="page-link border-0" href="?page={{ page_obj.next_page_number }}&orden={{ orden }}&items_per_page={{ items_per_page }}{% if busqueda %}&q={{ busqueda }}{% endif %}{% if filtro_genero %}&genero={{ filtro_genero }}{% endif %}">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </a>
+            </li>
+            {% endif %}
+        </ul>
+    </nav>
+</div>
+{% endif %}
+
+<script>
+    function verImagen(url, titulo) {
+        Swal.fire({
+            imageUrl: url,
+            imageHeight: 500,
+            imageAlt: titulo,
+            title: titulo,
+            showConfirmButton: false,
+            showCloseButton: true,
+            
+            // ESTILOS MODO OSCURO (Netflix Style)
+            background: '#121212', 
+            color: '#eeeeee',
+            backdrop: `rgba(0,0,0,0.9)`,
+
+            customClass: {
+                popup: 'rounded-4 border border-secondary border-opacity-25',
+                image: 'rounded-3 shadow-lg' 
+            }
+        });
+    }
+</script>
+
+<style>
+    /* Ajustes para el botón de cerrar del modal */
+    .swal2-close {
+        color: #aaaaaa !important;
+        box-shadow: none !important;
+    }
+    .swal2-close:hover {
+        color: #ffffff !important;
+        background: transparent !important;
+    }
+
+    /* Efectos Hover en la tabla */
+    .img-hover {
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .img-hover:hover {
+        transform: scale(1.05);
+        box-shadow: 0 8px 15px rgba(0,0,0,0.15) !important;
+    }
+    .fila-pelicula {
+        transition: background-color 0.2s ease;
+    }
+</style>
+
+{% endblock %}

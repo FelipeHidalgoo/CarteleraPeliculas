@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark"> <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cartelera de Felipe</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <style>
+        :root {
+            --transition-speed: 0.3s;
+
+            --cinema-red: #C0392B; 
+            --cinema-red-dark: #a93226;
+
+            .text-primary {
+            color: var(--cinema-red) !important;
+        }
+
+        /* 2. Cambia el fondo suave (La bolita detrás del icono) */
+        /* Bootstrap usa opacidad sobre el azul por defecto. Aquí forzamos nuestro rojo con transparencia */
+        .bg-primary.bg-opacity-10 {
+            background-color: rgba(192, 57, 43, 0.15) !important; /* Rojo Rubí al 15% */
+            /* Si usaste otro rojo, ajusta los números RGB: 
+               Para #C0392B -> 192, 57, 43 
+               Para #B71C1C -> 183, 28, 28 */
+        }
+
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            transition: background-color var(--transition-speed), color var(--transition-speed);
+        }
+
+        /* =========================================
+           1. ESTILOS MODO CLARO (LIGHT)
+           ========================================= */
+        [data-bs-theme="light"] body {
+            background-color: #f4f6f9;
+        }
+        [data-bs-theme="light"] .input-group-text {
+            background-color: #fff;
+            border-right: 0;
+        }
+        [data-bs-theme="light"] .input-group .form-control,
+        [data-bs-theme="light"] .input-group .form-select {
+            border-left: 0;
+        }
+
+        /* =========================================
+           2. ESTILOS MODO OSCURO (DARK)
+           ========================================= */
+        [data-bs-theme="dark"] body {
+            background-color: #141414; /* Un negro un pelín más suave, muy Netflix */
+            color: #e0e0e0;
+        }
+        
+        [data-bs-theme="dark"] .text-muted {
+            color: #adb5bd !important; 
+        }
+
+        /* Tarjetas en modo oscuro */
+        [data-bs-theme="dark"] .card,
+        [data-bs-theme="dark"] .card-custom {
+            background-color: #1f1f1f; 
+            border-color: #333;
+        }
+        [data-bs-theme="dark"] .card-header {
+            background-color: #252525;
+            border-bottom: 1px solid #333;
+        }
+
+        /* INPUTS Y FORMULARIOS EN MODO OSCURO */
+        [data-bs-theme="dark"] .form-control,
+        [data-bs-theme="dark"] .form-select {
+            background-color: #2c2c2c !important;
+            border-color: #444 !important;
+            color: #fff !important;
+        }
+        
+        [data-bs-theme="dark"] .form-control:focus,
+        [data-bs-theme="dark"] .form-select:focus {
+            background-color: #333 !important;
+            border-color: var(--cinema-red) !important; /* Borde Rojo al enfocar */
+            box-shadow: 0 0 0 0.25rem rgba(229, 9, 20, 0.25); /* Resplandor Rojo */
+        }
+
+        /* ICONOS DE INPUTS */
+        [data-bs-theme="dark"] .input-group-text {
+            background-color: #2c2c2c !important; 
+            border-color: #444 !important;
+            color: #aaa; 
+            border-right: 0;
+        }
+
+        /* BOTÓN DE SUBIR ARCHIVO */
+        [data-bs-theme="dark"] input[type="file"]::file-selector-button {
+            background-color: #444;
+            color: #fff;
+            border: none;
+        }
+        [data-bs-theme="dark"] input[type="file"]::file-selector-button:hover {
+            background-color: #555;
+        }
+
+        [data-bs-theme="dark"] ::placeholder {
+            color: #6c757d !important;
+            opacity: 1;
+        }
+
+        /* =========================================
+           3. ESTILOS GLOBALES & TEMA CINE
+           ========================================= */
+        
+        /* --- CAMBIO: NAVBAR "CINEMA RED" --- */
+        .navbar-custom {
+            /* Gradiente de Negro a Rojo Oscuro. Muy elegante. */
+            background: linear-gradient(to right, #000000 0%, #8E0E00 100%);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+            border-bottom: 1px solid #b20710; /* Una línea sutil roja abajo */
+        }
+        .navbar-brand {
+            font-weight: 700; /* Más grueso */
+            letter-spacing: 1px;
+            font-size: 1.5rem;
+            color: #fff !important;
+            text-transform: uppercase; /* Tipo logo de cine */
+        }
+
+        /* --- CAMBIO: BOTONES PRIMARIOS (NUEVA PELICULA / GUARDAR) --- */
+        /* Reemplazamos el azul de Bootstrap por Rojo */
+        .btn-primary {
+            background-color: var(--cinema-red);
+            border-color: var(--cinema-red);
+            font-weight: 600;
+        }
+        .btn-primary:hover {
+            background-color: var(--cinema-red-dark);
+            border-color: var(--cinema-red-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(229, 9, 20, 0.4); /* Sombra roja brillante */
+        }
+
+        /* Efectos Visuales Generales */
+        .card-custom {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .btn {
+            border-radius: 4px; /* Botones más cuadrados estilo Netflix */
+            padding: 8px 20px;
+            transition: all 0.3s;
+        }
+        .btn:hover {
+            transform: translateY(-1px);
+        }
+
+        /* Ajuste de Tabla en Modo Oscuro */
+        [data-bs-theme="dark"] .table {
+            --bs-table-color: #e0e0e0;
+            --bs-table-bg: #1f1f1f;
+            --bs-table-border-color: #333;
+            --bs-table-hover-bg: #303030;
+        }
+
+        /* =========================================
+           4. CORRECCIONES VISUALES ESPECÍFICAS (MODO OSCURO)
+           ========================================= */
+        
+        /* A. BOTÓN "BUSCAR" */
+        /* --- CAMBIO: Ahora es Rojo Oscuro en lugar de Púrpura */
+        [data-bs-theme="dark"] .btn-dark {
+            background-color: #333; /* Fondo gris oscuro normal */
+            border-color: #333;
+            color: #ffffff;
+        }
+        [data-bs-theme="dark"] .btn-dark:hover {
+            background-color: var(--cinema-red); /* AL PASAR EL MOUSE SE PONE ROJO */
+            border-color: var(--cinema-red);
+        }
+
+        /* B. BADGE DE DURACIÓN */
+        [data-bs-theme="dark"] .badge.bg-light {
+            background-color: #2c2c2c !important;
+            color: #e0e0e0 !important;
+            border-color: #444 !important;
+        }
+        [data-bs-theme="dark"] .badge.bg-light i {
+            color: #aaa !important;
+        }
+
+        /* C. BADGE DE GÉNERO */
+        [data-bs-theme="dark"] .badge.bg-info {
+            background-color: rgba(192, 57, 43, 0.15) !important; /* Rojo transparente */
+            color: var(--cinema-red) !important; /* Texto Rojo */
+            border-color: var(--cinema-red) !important; /* Borde Rojo */
+        }
+        
+        /* En modo CLARO también forzamos el rojo para consistencia */
+        [data-bs-theme="light"] .badge.bg-info {
+            background-color: rgba(192, 57, 43, 0.1) !important;
+            color: var(--cinema-red) !important;
+            border: 1px solid var(--cinema-red) !important;
+        }
+
+        /* D. PAGINACIÓN (Flechitas y Números) */
+        /* Quitamos el azul por defecto de Bootstrap */
+        .page-link {
+            color: var(--cinema-red); /* Flechas rojas */
+            background-color: transparent;
+            border: none; /* Quitamos bordes para look más limpio */
+            font-size: 1.1rem;
+        }
+        
+        .page-link:hover {
+            color: var(--cinema-red-dark);
+            background-color: rgba(192, 57, 43, 0.1); /* Fondo rojito al pasar mouse */
+            border-radius: 50%; /* Efecto círculo al hacer hover */
+        }
+
+        /* El número de página actual (Página 1) */
+        .page-item.disabled .page-link {
+            color: #fff; /* Texto blanco */
+            background-color: var(--cinema-red); /* Fondo Rojo Sólido */
+            border-radius: 20px; /* Redondeado tipo pastilla */
+            padding: 0.375rem 1rem;
+            font-size: 0.9rem;
+            opacity: 1; /* Quitamos la transparencia de disabled */
+        }
+        
+        /* D. ICONOS DE ORDENAMIENTO ACTIVOS */
+        /* Los pasamos a ROJO o BLANCO, tú decides. Rojo queda bien. */
+        [data-bs-theme="dark"] .text-primary {
+            color: var(--cinema-red) !important; /* Iconos de ordenamiento rojos */
+        }
+        [data-bs-theme="dark"] a.text-primary:hover {
+            color: #ff4d4d !important;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom mb-4 sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'home' %}">
+                <i class="fa-solid fa-film me-2"></i>Cartelera de Felipe
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="{% url 'home' %}">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/admin" target="_blank">Admin</a>
+                    </li>
+                    
+                    <li class="nav-item mx-2 d-none d-lg-block text-white opacity-50">|</li>
+
+                    <li class="nav-item mt-2 mt-lg-0">
+                        <button class="btn btn-sm btn-outline-light border-0" id="btn-theme">
+                            <i class="fa-solid fa-moon" id="icon-theme"></i>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mb-5">
+        {% block contenido %}
+        {% endblock %}
+    </div>
+
+    <footer class="text-center mt-5 py-4 text-muted border-top">
+        <small>Desarrollado con Django</small>
+    </footer>
+
+    <script>
+        // 1. Lógica de Alertas (SweetAlert)
+        {% if messages %}
+            {% for m in messages %}
+                Swal.fire({
+                    "title": "Excelente",
+                    "text": "{{ m }}",
+                    "icon": "success",
+                    "confirmButtonColor": "#764ba2"
+                });
+            {% endfor %}
+        {% endif %}
+
+        // 2. Lógica de Confirmación de Eliminación
+        function confirmarEliminacion(id) {
+            Swal.fire({
+                title: '¿Estás seguro?',
+                text: "No podrás revertir esto",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Sí, eliminar',
+                cancelButtonText: 'Cancelar'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    window.location.href = "/eliminar/" + id + "/";
+                }
+            })
+        }
+
+        // 3. LÓGICA DE MODO OSCURO (DARK MODE)
+        const btnTheme = document.getElementById('btn-theme');
+        const iconTheme = document.getElementById('icon-theme');
+        const htmlElement = document.documentElement;
+
+        // A. Función para aplicar el tema
+        const setTheme = (theme) => {
+            htmlElement.setAttribute('data-bs-theme', theme);
+            localStorage.setItem('theme', theme); // Guardar en memoria del navegador
+            
+            // Cambiar icono
+            if (theme === 'dark') {
+                iconTheme.classList.remove('fa-moon');
+                iconTheme.classList.add('fa-sun');
+            } else {
+                iconTheme.classList.remove('fa-sun');
+                iconTheme.classList.add('fa-moon');
+            }
+        };
+
+        // B. Cargar preferencia guardada al iniciar
+        const savedTheme = localStorage.getItem('theme') || 'dark'; // Por defecto modo oscuro
+        setTheme(savedTheme);
+
+        // C. Evento Click
+        btnTheme.addEventListener('click', () => {
+            const currentTheme = htmlElement.getAttribute('data-bs-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            setTheme(newTheme);
+        });
+    </script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
