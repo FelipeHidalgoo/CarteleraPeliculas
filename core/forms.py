@@ -7,7 +7,7 @@ class PeliculaForm(forms.ModelForm):
         model = Pelicula
         fields = '__all__'
         
-        # 1. TUS WIDGETS (Estilos visuales)
+        # Estilos visuales
         widgets = {
             'titulo': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Ej: Matrix'}),
             'sinopsis': forms.Textarea(attrs={'class': 'form-control', 'rows': 3, 'placeholder': '¿De qué trata la película?'}),
@@ -16,7 +16,7 @@ class PeliculaForm(forms.ModelForm):
             'duracion': forms.NumberInput(attrs={'class': 'form-control', 'min': '1'}),
         }
 
-        # 2. TUS MENSAJES DE ERROR (Traducción y Personalización)
+        # MENSAJES DE ERROR (Traducción y Personalización)
         error_messages = {
             'titulo': {
                 'required': '¡El título no puede estar vacío!',
@@ -33,7 +33,7 @@ class PeliculaForm(forms.ModelForm):
             }
         }
 
-    # TUS VALIDACIONES PERSONALIZADAS (Se mantienen igual)
+    # VALIDACIONES PERSONALIZADAS
     def clean_duracion(self):
         duracion = self.cleaned_data.get('duracion')
         if duracion is not None and duracion <= 0:
