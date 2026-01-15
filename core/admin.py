@@ -11,9 +11,9 @@ class PeliculaAdmin(admin.ModelAdmin):
     list_display = ('titulo', 'duracion', 'genero') # Columnas visibles
     list_filter = ('genero',)   # Agrega un filtro lateral derecho por género
     search_fields = ('titulo',) # Agrega barra de búsqueda arriba
-    list_editable = ('duracion', 'genero') # ¡Permite editar rápido sin entrar al detalle!
+    list_editable = ('duracion', 'genero') # Permite editar rápido sin entrar al detalle
     list_per_page = 10 # Paginación en el admin
 
-# Registramos las clases con su configuración
+# Registra las clases con su configuración
 admin.site.register(Genero, GeneroAdmin)
 admin.site.register(Pelicula, PeliculaAdmin)

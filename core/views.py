@@ -5,19 +5,19 @@ from django.contrib import messages
 from django.core.paginator import Paginator
 
 def home(request):
-    # 1. Obtenemos los parámetros de filtro (igual que antes)
+    # Obtenemos los parámetros de filtro
     items_per_page = int(request.GET.get('items_per_page', 5))
     busqueda = request.GET.get('q', '')
     filtro_genero = request.GET.get('genero', '')
     
-    # --- NUEVO: Capturamos el parámetro de orden ---
+    # --- Captura el parámetro de orden ---
     orden = request.GET.get('orden', '') 
     # -----------------------------------------------
 
-    # 2. Base de la consulta
+    # Base de la consulta
     peliculas = Pelicula.objects.all()
 
-    # 3. Aplicamos Filtros (igual que antes)
+    # Aplicamos Filtros
     if busqueda:
         peliculas = peliculas.filter(titulo__icontains=busqueda)
     
@@ -41,7 +41,7 @@ def home(request):
         peliculas = peliculas.order_by('-id')  # Orden por defecto (más recientes)
     # ----------------------------------------
 
-    # 4. Paginación (igual que antes)
+    # Paginación
     paginator = Paginator(peliculas, items_per_page)
     page_number = request.GET.get('page')
     page_obj = paginator.get_page(page_number)
@@ -54,7 +54,7 @@ def home(request):
         'busqueda': busqueda,
         'filtro_genero': filtro_genero,
         'items_per_page': items_per_page,
-        'orden': orden # Pasamos el orden actual al HTML para pintar el icono
+        'orden': orden # Pasa el orden actual al HTML para pintar el icono
     }
 
     return render(request, 'core/home.html', data)
@@ -66,7 +66,6 @@ def crear_pelicula(request):
     }
 
     if request.method == 'POST':
-        # ACÁ ESTABA EL DETALLE: Agregamos request.FILES
         formulario = PeliculaForm(request.POST, request.FILES) 
         if formulario.is_valid():
             formulario.save()
@@ -80,13 +79,13 @@ def crear_pelicula(request):
 def modificar_pelicula(request, id):
     pelicula = get_object_or_404(Pelicula, id=id)
     
-    # 1. Intentamos recuperar el 'next' de la URL (GET) o del Formulario (POST)
+    # Intenta recuperar el 'next' de la URL (GET) o del Formulario (POST)
     next_url = request.GET.get('next') or request.POST.get('next')
 
     data = {
         'form': PeliculaForm(instance=pelicula),
         'titulo_accion': 'Modificar Película',
-        'next_url': next_url # 2. Pasamos la variable al HTML para guardarla
+        'next_url': next_url # Pasa la variable al HTML para guardarla
     }
 
     if request.method == 'POST':
@@ -95,7 +94,7 @@ def modificar_pelicula(request, id):
             formulario.save()
             messages.success(request, "¡Película modificada correctamente!")
             
-            # 3. LÓGICA DE REDIRECCIÓN INTELIGENTE
+            # LÓGICA DE REDIRECCIÓN INTELIGENTE
             if next_url:
                 return redirect(next_url) # Si hay un origen, volvemos ahí
             return redirect('home') # Si no, al inicio por defecto
@@ -108,7 +107,7 @@ def modificar_pelicula(request, id):
 def eliminar_pelicula(request, id):
     pelicula = get_object_or_404(Pelicula, id=id)
     pelicula.delete()
-    messages.success(request, "¡Película eliminada correctamente!") # <--- NUEVO
+    messages.success(request, "¡Película eliminada correctamente!")
     return redirect('home')
 
 # Función específica para borrar solo el poster de una película
@@ -119,5 +118,5 @@ def eliminar_poster(request, id):
         pelicula.imagen.delete(save=True) # Borra el archivo físico y limpia el campo
         messages.success(request, "¡Póster eliminado correctamente!")
     
-    # Nos devuelve al formulario de edición (para que veas que ya no está la foto)
+    # Devuelve al formulario de edición (para que ver que ya no está la foto)
     return redirect('modificar_pelicula', id=id)

@@ -20,8 +20,8 @@
             color: var(--cinema-red) !important;
         }
 
-        /* 2. Cambia el fondo suave (La bolita detrás del icono) */
-        /* Bootstrap usa opacidad sobre el azul por defecto. Aquí forzamos nuestro rojo con transparencia */
+        /* Cambia el fondo suave (La bolita detrás del icono) */
+        /* Forzamos nuestro rojo con transparencia */
         .bg-primary.bg-opacity-10 {
             background-color: rgba(192, 57, 43, 0.15) !important; /* Rojo Rubí al 15% */
             /* Si usaste otro rojo, ajusta los números RGB: 
@@ -37,7 +37,7 @@
         }
 
         /* =========================================
-           1. ESTILOS MODO CLARO (LIGHT)
+           ESTILOS MODO CLARO (LIGHT)
            ========================================= */
         [data-bs-theme="light"] body {
             background-color: #f4f6f9;
@@ -52,7 +52,7 @@
         }
 
         /* =========================================
-           2. ESTILOS MODO OSCURO (DARK)
+           ESTILOS MODO OSCURO (DARK)
            ========================================= */
         [data-bs-theme="dark"] body {
             background-color: #141414; /* Un negro un pelín más suave, muy Netflix */
@@ -113,7 +113,7 @@
         }
 
         /* =========================================
-           3. ESTILOS GLOBALES & TEMA CINE
+           ESTILOS GLOBALES & TEMA CINE
            ========================================= */
         
         /* --- CAMBIO: NAVBAR "CINEMA RED" --- */
@@ -171,7 +171,7 @@
         }
 
         /* =========================================
-           4. CORRECCIONES VISUALES ESPECÍFICAS (MODO OSCURO)
+           CORRECCIONES VISUALES ESPECÍFICAS (MODO OSCURO)
            ========================================= */
         
         /* A. BOTÓN "BUSCAR" */
@@ -211,7 +211,6 @@
         }
 
         /* D. PAGINACIÓN (Flechitas y Números) */
-        /* Quitamos el azul por defecto de Bootstrap */
         .page-link {
             color: var(--cinema-red); /* Flechas rojas */
             background-color: transparent;
@@ -288,7 +287,7 @@
     </footer>
 
     <script>
-        // 1. Lógica de Alertas (SweetAlert)
+        // Lógica de Alertas (SweetAlert)
         {% if messages %}
             {% for m in messages %}
                 Swal.fire({
@@ -300,7 +299,7 @@
             {% endfor %}
         {% endif %}
 
-        // 2. Lógica de Confirmación de Eliminación
+        // Lógica de Confirmación de Eliminación
         function confirmarEliminacion(id) {
             Swal.fire({
                 title: '¿Estás seguro?',
@@ -318,12 +317,12 @@
             })
         }
 
-        // 3. LÓGICA DE MODO OSCURO (DARK MODE)
+        // LÓGICA DE MODO OSCURO (DARK MODE)
         const btnTheme = document.getElementById('btn-theme');
         const iconTheme = document.getElementById('icon-theme');
         const htmlElement = document.documentElement;
 
-        // A. Función para aplicar el tema
+        // Función para aplicar el tema
         const setTheme = (theme) => {
             htmlElement.setAttribute('data-bs-theme', theme);
             localStorage.setItem('theme', theme); // Guardar en memoria del navegador
@@ -338,11 +337,11 @@
             }
         };
 
-        // B. Cargar preferencia guardada al iniciar
+        // Cargar preferencia guardada al iniciar
         const savedTheme = localStorage.getItem('theme') || 'dark'; // Por defecto modo oscuro
         setTheme(savedTheme);
 
-        // C. Evento Click
+        // Evento Click
         btnTheme.addEventListener('click', () => {
             const currentTheme = htmlElement.getAttribute('data-bs-theme');
             const newTheme = currentTheme === 'light' ? 'dark' : 'light';
