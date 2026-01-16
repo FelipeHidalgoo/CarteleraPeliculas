@@ -75,6 +75,7 @@ WSGI_APPLICATION = 'proyecto_final.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.1/ref/settings/#databases
 
+#Comentado para usar sqlite3 y mandar la base lista para la entrega al profesor (Ya que con mysql la base estaba local en mi pc)
 """ DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
